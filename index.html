@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExamPrepSimalubari - United Simalubari Education Board</title>
+    
+    <!-- PWA Structural Assets -->
+    <meta name="theme-color" content="#0f172a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="ExamPrepSimalubari">
+    
+    <link rel="manifest" href="data:application/manifest+json,{%22name%22:%22ExamPrepSimalubari%22,%22short_name%22:%22ExamPrep%22,%22start_url%22:%22.%22,%22display%22:%22standalone%22,%22background_color%22:%22%230f172a%22,%22theme_color%22:%22%230f172a%22,%22icons%22:[{%22src%22:%22https://images.unsplash.com/photo-1546410531-bb4caa6b424d?auto=format%26fit=crop%26w=192%26h=192%22,%22sizes%22:%22192x192%22,%22type%22:%22image/png%22},{%22src%22:%22https://images.unsplash.com/photo-1546410531-bb4caa6b424d?auto=format%26fit=crop%26w=512%26h=512%22,%22sizes%22:%22512x512%22,%22type%22:%22image/png%22}]}">
+
+    <!-- Tailwind Typography & Icons Framework -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        royal: {
+                            900: '#0b132b',
+                            800: '#1c2541',
+                            accent: '#d4af37', /* Premium Academic Gold */
+                            goldHover: '#aa8c2c'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
+        .academic-font { font-family: 'Playfair Display', serif; }
+        .gold-gradient { background: linear-gradient(135deg, #d4af37 0%, #aa8c2c 100%); }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col selection:bg-royal-accent selection:text-royal-900">
+
+    <!-- Official Portal Top Brand Header -->
+    <header class="bg-royal-900 text-white shadow-xl border-b-[3px] border-royal-accent sticky top-0 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+            
+            <!-- Logo & Brand Header Branding -->
+            <div class="flex items-center gap-4 text-center sm:text-left">
+                <img id="app-logo" src="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?auto=format%26fit=crop%26w=120%26h=120" alt="USEB Logo" class="h-14 w-14 rounded-full border-2 border-royal-accent shadow-md object-cover transform hover:rotate-6 transition-transform">
+                <div>
+                    <p class="text-[10px] tracking-widest uppercase text-royal-accent font-bold tracking-wider">Official Central Examination Portal</p>
+                    <h1 class="academic-font text-xl sm:text-2xl font-semibold tracking-wide text-amber-50">UNITED SIMALUBARI EDUCATION BOARD</h1>
+                    <p class="text-xs text-slate-400">Govt. of Simalubari</p>
+                </div>
+            </div>
+            
+            <button id="pwaInstallBtn" class="hidden gold-gradient hover:opacity-90 text-royal-900 text-xs font-bold px-4 py-2 rounded shadow-lg transition-all duration-200 transform active:scale-95">
+                Install Portal App
+            </button>
+        </div>
+        
+        <!-- Global Responsive Access Bar -->
+        <nav class="bg-royal-800 border-t border-slate-700">
+            <div class="max-w-7xl mx-auto px-4 flex justify-center space-x-2 overflow-x-auto">
+                <button onclick="switchView('gateway')" class="nav-lnk px-4 py-3 text-xs font-semibold tracking-wider uppercase border-b-2 border-royal-accent text-white">Gateway</button>
+                <button onclick="switchView('student-login')" class="nav-lnk px-4 py-3 text-xs font-semibold tracking-wider uppercase border-b-2 border-transparent text-slate-400 hover:text-white">Student Entry</button>
+                <button onclick="switchView('teacher-auth')" class="nav-lnk px-4 py-3 text-xs font-semibold tracking-wider uppercase border-b-2 border-transparent text-slate-400 hover:text-white">Teacher Console</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Dynamic Application Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- VIEW 1: PREMIUM LANDING GATEWAY -->
+        <section id="view-gateway" class="view-panel space-y-8 animate-fade-in">
+            <div class="bg-white rounded-xl shadow-md border border-slate-200 p-8 text-center max-w-3xl mx-auto space-y-4">
+                <img src="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?auto=format%26fit=crop%26w=200%26h=200" alt="Branding Splash Logo" class="mx-auto h-24 w-24 rounded-full border-4 border-royal-accent object-cover mb-2">
+                <h2 class="academic-font text-3xl font-bold text-royal-900">ExamPrepSimalubari</h2>
+                <div class="w-16 h-1 bg-royal-accent mx-auto"></div>
+                <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                    Welcome to the secure orchestration and examination subsystem managed under direct authorization of the United Simalubari Education Board. Select your portal axis below.
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-6 max-w-4xl mx-auto">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 flex flex-col justify-between hover:border-royal-accent transition-all duration-300 group">
+                    <div>
+                        <div class="h-12 w-12 bg-amber-50 text-royal-accent rounded-lg flex items-center justify-center mb-4 font-bold border border-amber-200 text-lg">🎓</div>
+                        <h3 class="text-lg font-semibold text-royal-900 group-hover:text-royal-accent transition-colors">Student Examination Center</h3>
+                        <p class="text-xs text-slate-500 mt-2 leading-relaxed">Access designated board question sheets, active timing schedules, and post-evaluation official receipts.</p>
+                    </div>
+                    <button onclick="switchView('student-login')" class="mt-6 text-xs font-bold uppercase tracking-wider text-royal-accent group-hover:underline text-left">Initialize Assessment &rarr;</button>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 flex flex-col justify-between hover:border-royal-accent transition-all duration-300 group">
+                    <div>
+                        <div class="h-12 w-12 bg-slate-100 text-slate-700 rounded-lg flex items-center justify-center mb-4 font-bold border border-slate-200 text-lg">⚖️</div>
+                        <h3 class="text-lg font-semibold text-royal-900 group-hover:text-royal-accent transition-colors">Teacher & Board Management</h3>
+                        <p class="text-xs text-slate-500 mt-2 leading-relaxed">Draft examination structures, verify structural keys, control metrics, and manage system grading indices.</p>
+                    </div>
+                    <button onclick="switchView('teacher-auth')" class="mt-6 text-xs font-bold uppercase tracking-wider text-slate-700 group-hover:underline text-left">Access Dashboard Core &rarr;</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 2: STUDENT GATEWAY LOGIN -->
+        <section id="view-student-login" class="view-panel hidden max-w-md mx-auto animate-fade-in">
+            <div class="bg-white p-8 rounded-xl shadow-lg border border-slate-200 space-y-6">
+                <div class="text-center">
+                    <img src="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?auto=format%26fit=crop%26w=120%26h=120" alt="Login Branding" class="mx-auto h-16 w-16 rounded-full border-2 border-royal-accent object-cover mb-2">
+                    <h2 class="academic-font text-xl font-bold text-royal-900">Student Verification</h2>
+                    <p class="text-xs text-slate-500">Provide registration details to load available tests</p>
+                </div>
+                <form id="studentLoginForm" onsubmit="handleStudentLogin(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Full Legal Name</label>
+                        <input type="text" id="stud-name" required class="w-full px-3 py-2 border rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-royal-accent">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Official Roll Number</label>
+                        <input type="text" id="stud-roll" required class="w-full px-3 py-2 border rounded-md text-sm font-mono focus:outline-none focus:ring-2 focus:ring-royal-accent">
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Class Scale</label>
+                            <input type="text" id="stud-class" required placeholder="e.g. 12th" class="w-full px-3 py-2 border rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-royal-accent">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 uppercase mb-1">School Name</label>
+                            <input type="text" id="stud-school" required class="w-full px-3 py-2 border rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-royal-accent">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Select Active Assigned Examination</label>
+                        <select id="stud-paper-select" required class="w-full px-3 py-2 border rounded-md text-sm bg-white focus:outline-none focus:ring-2 focus:ring-royal-accent"></select>
+                    </div>
+                    <button type="submit" class="w-full gold-gradient text-royal-900 text-sm font-bold py-2.5 rounded-md hover:opacity-95 shadow transition-all">Authorize Profile & Start Exam</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- VIEW 3: DYNAMIC EXAMINATION RUNTIME ENVIRONMENT -->
+        <section id="view-student-exam" class="view-panel hidden max-w-4xl mx-auto space-y-6">
+            <!-- Fixed Assessment Progress Data Header -->
+            <div class="bg-royal-900 text-white p-6 rounded-xl shadow-md border-b-4 border-royal-accent flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div>
+                    <span id="exam-tag-subject" class="bg-royal-accent text-royal-900 text-[10px] font-extrabold uppercase px-2 py-0.5 rounded tracking-wider">SUBJECT</span>
+                    <h2 id="exam-tag-title" class="academic-font text-xl font-bold mt-1">Examination Title</h2>
+                    <p id="exam-tag-meta" class="text-xs text-slate-300 mt-0.5">Class | Total Marks</p>
+                </div>
+                <div class="bg-royal-800 border border-slate-700 rounded-lg p-3 text-center min-w-[120px] self-stretch md:self-auto flex md:flex-col items-center justify-between">
+                    <span class="text-[10px] uppercase font-bold tracking-wider text-slate-400">Time Remaining</span>
+                    <span id="exam-timer" class="text-lg font-mono font-bold text-royal-accent">00:00</span>
+                </div>
+            </div>
+
+            <div class="bg-white p-4 rounded-lg border border-slate-200 text-xs text-slate-600 shadow-inner">
+                <strong>Official Instructions:</strong> <span id="exam-tag-instructions">Please answer all operational evaluation questions carefully.</span>
+            </div>
+
+            <!-- Active Evaluation Sandbox Wrapper -->
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Question View Card -->
+                <div class="md:col-span-2 bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-6">
+                    <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                        <h3 class="text-sm font-bold text-slate-500 uppercase">Question Space <span id="active-q-num">1</span></h3>
+                        <span id="active-q-weight" class="text-xs font-mono text-royal-accent bg-amber-50 px-2 py-0.5 rounded border border-amber-200">1 Mark</span>
+                    </div>
+                    
+                    <p id="active-q-text" class="text-base font-medium text-slate-800 leading-relaxed min-h-[60px]">Loading question data structures...</p>
+                    
+                    <!-- Beautiful Option Blocks -->
+                    <div class="space-y-3" id="options-matrix-box">
+                        <!-- Option structures generated inline dynamically via javascript engine -->
+                    </div>
+
+                    <!-- Navigation Foot -->
+                    <div class="flex justify-between items-center pt-4 border-t border-slate-100">
+                        <button onclick="navigateQuestions(-1)" id="btn-prev-q" class="px-4 py-2 border rounded-md text-xs font-semibold hover:bg-slate-50 disabled:opacity-40">Previous</button>
+                        <button onclick="navigateQuestions(1)" id="btn-next-q" class="px-4 py-2 bg-slate-800 text-white rounded-md text-xs font-semibold hover:bg-slate-700">Next</button>
+                    </div>
+                </div>
+
+                <!-- Matrix Checklist Panel -->
+                <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 space-y-4">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 border-b pb-2">Question Navigation Map</h4>
+                    <div id="question-badge-grid" class="grid grid-cols-4 gap-2"></div>
+                    <hr class="border-slate-100">
+                    <button onclick="triggerExamSubmission()" class="w-full py-3 bg-emerald-700 text-white font-bold text-xs uppercase tracking-widest rounded-md hover:bg-emerald-800 shadow transition-all">Submit Final Sheet</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 4: SECURE SUBMISSION RECEIPT STATUS SCREEN -->
+        <section id="view-exam-status" class="view-panel hidden max-w-md mx-auto text-center animate-fade-in">
+            <div class="bg-white p-8 rounded-xl shadow-lg border border-slate-200 space-y-6">
+                <div class="h-16 w-16 bg-emerald-100 text-emerald-800 rounded-full flex items-center justify-center mx-auto text-3xl shadow-inner">✓</div>
+                <h2 class="academic-font text-2xl font-bold text-royal-900">Sheet Logged Securely</h2>
+                <p class="text-slate-600 text-sm leading-relaxed" id="status-message-box">
+                    Your response has been submitted successfully. Result will be declared by the examination authority.
+                </p>
+                <div id="released-student-scorebox" class="hidden p-4 bg-amber-50 border border-amber-200 rounded-lg">
+                    <p class="text-xs uppercase font-bold text-slate-500">Official Result Release</p>
+                    <p class="text-3xl font-mono font-bold text-royal-900 mt-1" id="student-score-display">0%</p>
+                </div>
+                <button onclick="switchView('gateway')" class="w-full py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold uppercase tracking-wider rounded transition-colors">Return to Central Gateway</button>
+            </div>
+        </section>
+
+        <!-- VIEW 5: TEACHER CREDENTIAL / AUTH PANEL -->
+        <section id="view-teacher-auth" class="view-panel hidden max-w-md mx-auto animate-fade-in">
+            <div class="bg-white p-8 rounded-xl shadow-lg border border-slate-200 space-y-6">
+                <div class="text-center">
+                    <img src="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?auto=format%26fit=crop%26w=120%26h=120" alt="Teacher Branding" class="mx-auto h-16 w-16 rounded-full border-2 border-royal-accent object-cover mb-2">
+                    <h2 class="academic-font text-xl font-bold text-royal-900">Teacher & Auditor System Access</h2>
+                    <p class="text-xs text-slate-500">Provide authorization passphrase keys</p>
+                </div>
+                <form onsubmit="handleTeacherLogin(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Administrative Password</label>
+                        <input type="password" id="teacher-pwd" required placeholder="••••••••" class="w-full px-3 py-2 border rounded-md text-sm font-mono focus:outline-none focus:ring-2 focus:ring-royal-accent">
+                        <p class="text-[10px] text-slate-400 mt-1">Default security foundation deployment key: <span class="font-mono text-slate-600 font-bold">admin123</span></p>
+                    </div>
+                    <button type="submit" class="w-full bg-royal-900 text-white text-sm font-bold py-2.5 rounded-md hover:bg-royal-800 shadow transition-all">Unlock Dashboard Architecture</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- VIEW 6: THE TEACHER / ADMIN ADMINISTRATIVE CONSOLE -->
+        <section id="view-teacher-dashboard" class="view-panel hidden space-y-8 animate-fade-in">
+            <div class="border-b border-slate-200 pb-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <div>
+                    <h2 class="academic-font text-2xl font-bold text-royal-900">Board Administration Dashboard</h2>
+                    <p class="text-xs text-slate-500">Real-time examination designer, linking matrices, and results distribution interface.</p>
+                </div>
+                <button onclick="switchView('gateway')" class="px-3 py-1 bg-rose-50 border border-rose-200 text-rose-700 rounded text-xs font-semibold hover:bg-rose-100">Lock Console</button>
+            </div>
+
+            <!-- Double Axis Grid: Blueprint Generator & Active Registries -->
+            <div class="grid lg:grid-cols-3 gap-8">
+                
+                <!-- Axis 1 & 2: Structural Sheet Blueprint Creator Form -->
+                <div class="lg:col-span-2 bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-6">
+                    <h3 class="text-sm font-bold text-royal-900 uppercase tracking-wider border-b pb-2 flex items-center justify-between">
+                        <span>1. Create New Question Paper Blueprint</span>
+                        <span class="text-[10px] font-normal lowercase text-slate-400">(Auto branded with Board Header)</span>
+                    </h3>
+                    
+                    <form id="paperBlueprintForm" onsubmit="savePaperBlueprint(event)" class="space-y-4">
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Exam Description Name</label>
+                                <input type="text" id="paper-exam-name" required placeholder="Annual Term Examination" class="w-full px-3 py-2 border rounded-md text-xs">
+                            </div>
+                            <div
