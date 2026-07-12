@@ -3,52 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ExamPrepSimalubari - United Simalubari Education Board</title>
-    
-    <!-- Tailwind CSS Framework for Styling -->
+    <title>ExamPrepSimalubari - Live Board Axis</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        royal: {
-                            50: '#f0f4fe',
-                            900: '#0f172a'
-                        }
-                    }
-                }
-            }
-        }
-    </script>
 </head>
 <body class="bg-slate-50 text-slate-900 font-sans min-h-screen flex flex-col">
 
-    <!-- Header bar -->
     <header class="bg-slate-950 text-white p-4 shadow-md">
         <div class="max-w-6xl mx-auto flex items-center space-x-4">
-            <div class="h-12 w-12 rounded-full bg-amber-400 flex items-center justify-center text-slate-950 font-bold text-xs uppercase text-center p-1">Logo</div>
+            <div class="h-12 w-12 rounded-full bg-amber-400 flex items-center justify-center text-slate-950 font-bold text-xs uppercase text-center p-1 font-mono">LOGO</div>
             <div>
-                <p class="text-[10px] tracking-wider text-amber-400 font-semibold uppercase">Official Central Examination Portal</p>
+                <p class="text-[10px] tracking-wider text-amber-400 font-semibold uppercase">Official Cloud Examination Portal</p>
                 <h1 class="text-lg md:text-xl font-bold tracking-tight">UNITED SIMALUBARI EDUCATION BOARD</h1>
                 <p class="text-xs text-slate-400">Govt. of Simalubari</p>
             </div>
         </div>
     </header>
 
-    <!-- Navigation Tabs -->
     <nav class="bg-slate-900 text-slate-300 border-b border-slate-800 text-xs md:text-sm font-semibold">
         <div class="max-w-6xl mx-auto flex">
-            <button onclick="switchView('gateway')" class="px-6 py-3 hover:bg-slate-800 hover:text-white transition focus:outline-none">GATEWAY</button>
-            <button onclick="switchView('student')" class="px-6 py-3 hover:bg-slate-800 hover:text-white transition focus:outline-none">STUDENT ENTRY</button>
-            <button onclick="switchView('teacher-dashboard')" class="px-6 py-3 hover:bg-slate-800 hover:text-white transition focus:outline-none">TEACHER CONSOLE</button>
+            <button onclick="switchView('gateway')" class="px-6 py-3 hover:bg-slate-800 hover:text-white transition">GATEWAY</button>
+            <button onclick="switchView('student')" class="px-6 py-3 hover:bg-slate-800 hover:text-white transition">STUDENT ENTRY</button>
+            <button onclick="switchView('teacher-auth')" class="px-6 py-3 hover:bg-slate-800 hover:text-white transition">TEACHER CONSOLE</button>
         </div>
     </nav>
 
-    <!-- Main Content Area -->
     <main class="flex-grow max-w-6xl w-full mx-auto p-4 md:p-6">
         
-        <!-- ================= VIEW 1: GATEWAY (HOME) ================= -->
         <section id="view-gateway" class="view-panel space-y-6">
             <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 text-center shadow-sm max-w-2xl mx-auto mt-8">
                 <div class="h-20 w-20 rounded-full bg-amber-100 mx-auto flex items-center justify-center mb-4">
@@ -57,112 +37,243 @@
                 <h2 class="text-2xl font-bold text-slate-900 tracking-tight">ExamPrepSimalubari</h2>
                 <div class="w-16 h-1 bg-amber-500 mx-auto my-3 rounded"></div>
                 <p class="text-slate-600 text-sm max-w-md mx-auto leading-relaxed">
-                    Welcome to the secure orchestration and examination subsystem managed under direct authorization of the United Simalubari Education Board. Select your portal axis below.
+                    Welcome to the secure orchestration and examination subsystem managed under direct cloud authorization of the United Simalubari Education Board.
                 </p>
             </div>
 
             <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto pt-4">
-                <!-- Student Card -->
                 <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm flex flex-col justify-between">
                     <div>
                         <div class="h-10 w-10 bg-amber-50 rounded-lg flex items-center justify-center mb-4">🎓</div>
                         <h3 class="text-lg font-bold text-slate-900">Student Examination Center</h3>
-                        <p class="text-slate-500 text-xs mt-1 leading-relaxed">Access designated board question sheets, active timing schedules, and post-evaluation official receipts.</p>
+                        <p class="text-slate-500 text-xs mt-1">Access dynamically synchronized live board question sheets and complete assessments.</p>
                     </div>
-                    <button onclick="switchView('student')" class="mt-6 text-left text-amber-600 font-semibold text-xs uppercase tracking-wider hover:text-amber-700 transition">
+                    <button onclick="switchView('student')" class="mt-6 text-left text-amber-600 font-semibold text-xs uppercase tracking-wider hover:text-amber-700">
                         INITIALIZE ASSESSMENT →
                     </button>
                 </div>
 
-                <!-- Teacher Card -->
                 <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm flex flex-col justify-between">
                     <div>
                         <div class="h-10 w-10 bg-slate-100 rounded-lg flex items-center justify-center mb-4">⚖️</div>
                         <h3 class="text-lg font-bold text-slate-900">Teacher & Board Management</h3>
-                        <p class="text-slate-500 text-xs mt-1 leading-relaxed">Draft examination structures, verify structural keys, control metrics, and manage system grading indices.</p>
+                        <p class="text-slate-500 text-xs mt-1">Publish real-time questions directly to all downloaded user applications instantly via global cloud matrix.</p>
                     </div>
-                    <button onclick="switchView('teacher-dashboard')" class="mt-6 text-left text-slate-700 font-semibold text-xs uppercase tracking-wider hover:text-slate-900 transition">
+                    <button onclick="switchView('teacher-auth')" class="mt-6 text-left text-slate-700 font-semibold text-xs uppercase tracking-wider hover:text-slate-900">
                         ACCESS DASHBOARD CORE →
                     </button>
                 </div>
             </div>
         </section>
 
-        <!-- ================= VIEW 2: STUDENT ENTRY ================= -->
-        <section id="view-student" class="view-panel hidden space-y-4 max-w-xl mx-auto mt-6">
-            <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
+        <section id="view-student" class="view-panel hidden max-w-2xl mx-auto mt-6 space-y-6">
+            <div id="student-login-box" class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
                 <h2 class="text-xl font-bold text-slate-900 mb-2">Student Login Axis</h2>
-                <p class="text-slate-500 text-xs mb-4">Please input your authentic registration keys below to initialize your assigned exam paper.</p>
-                
-                <form onsubmit="alert('Connecting to examination server...'); return false;" class="space-y-4">
+                <div class="space-y-4">
                     <div>
-                        <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Roll / Roll No</label>
-                        <input type="text" placeholder="e.g. 104529" required class="w-full px-3 py-2 border border-slate-300 rounded-md text-sm focus:outline-none focus:border-amber-500">
+                        <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Student Full Name</label>
+                        <input type="text" id="student-name" placeholder="Enter full name" class="w-full px-3 py-2 border rounded-md text-sm">
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Secure Passkey</label>
-                        <input type="password" placeholder="••••••••" required class="w-full px-3 py-2 border border-slate-300 rounded-md text-sm focus:outline-none focus:border-amber-500">
+                        <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Roll Number</label>
+                        <input type="text" id="student-roll" placeholder="e.g. 104529" class="w-full px-3 py-2 border rounded-md text-sm">
                     </div>
-                    <button type="submit" class="w-full bg-amber-500 text-slate-950 font-bold text-sm py-2.5 rounded-md hover:bg-amber-600 transition">
-                        AUTHENTICATE & START
+                    <button onclick="startExam()" class="w-full bg-amber-500 text-slate-950 font-bold text-sm py-2.5 rounded-md hover:bg-amber-600">
+                        AUTHENTICATE & START EXAM
                     </button>
-                </form>
+                </div>
+            </div>
+
+            <div id="mcq-paper-box" class="hidden bg-white border border-slate-200 rounded-xl p-6 shadow-sm space-y-6">
+                <div class="border-b pb-3 flex justify-between items-center bg-slate-50 p-3 rounded-lg">
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-base" id="paper-title-display">Loading Live Paper...</h3>
+                        <p class="text-xs text-slate-500">Student: <span id="display-name"></span> | Roll: <span id="display-roll"></span></p>
+                    </div>
+                </div>
+
+                <div id="live-questions-container" class="space-y-6 pt-2"></div>
+
+                <div class="pt-4 border-t flex flex-col sm:flex-row gap-3">
+                    <button onclick="submitExamScore()" class="flex-grow bg-emerald-600 text-white font-bold text-sm py-2.5 rounded-md hover:bg-emerald-700">
+                        FINISH & CALCULATE RESULTS
+                    </button>
+                    <button id="whatsapp-btn" onclick="shareToWhatsApp()" class="hidden bg-[#25D366] text-white font-bold text-sm py-2.5 px-6 rounded-md hover:bg-[#20ba5a] flex items-center justify-center space-x-2">
+                        <span>💬 Share Results via WhatsApp</span>
+                    </button>
+                </div>
+                <div id="score-banner" class="hidden p-4 bg-amber-50 border border-amber-200 text-amber-900 rounded-lg text-sm font-semibold text-center"></div>
             </div>
         </section>
 
-        <!-- ================= VIEW 3: TEACHER CONSOLE ================= -->
+        <section id="view-teacher-auth" class="view-panel hidden max-w-sm mx-auto mt-12 bg-white border rounded-xl p-6 shadow-sm space-y-4">
+            <h3 class="font-bold text-slate-900 text-center uppercase tracking-wide text-xs">Security Verification</h3>
+            <div>
+                <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Enter Admin Security PIN</label>
+                <input type="password" id="admin-pin" placeholder="••••" class="w-full px-3 py-2 border rounded-md text-sm text-center tracking-widest">
+            </div>
+            <button onclick="verifyAdmin()" class="w-full bg-slate-900 text-white font-semibold text-xs py-2.5 rounded hover:bg-slate-800">
+                Unlock Dashboard Core
+            </button>
+        </section>
+
         <section id="view-teacher-dashboard" class="view-panel hidden space-y-6">
-            <div class="border-b border-slate-200 pb-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+            <div class="border-b pb-4 flex justify-between items-center">
                 <div>
-                    <h2 class="text-xl font-bold text-slate-900">Board Administration Dashboard</h2>
-                    <p class="text-xs text-slate-500">Real-time examination designer, linking matrices, and results distribution interface.</p>
+                    <h2 class="text-xl font-bold text-slate-900">Cloud Administration Console</h2>
+                    <p class="text-xs text-slate-500">Your inputs here instantly publish worldwide.</p>
                 </div>
-                <button onclick="switchView('gateway')" class="px-3 py-1 bg-rose-50 border border-rose-200 text-rose-700 rounded text-xs font-semibold hover:bg-rose-100 transition">
-                    Exit Console
-                </button>
             </div>
 
-            <!-- Blueprint Form -->
-            <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm max-w-2xl">
-                <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wider border-b pb-2 mb-4">1. Create New Question Paper Blueprint</h3>
-                <form onsubmit="alert('Blueprint saved to repository.'); return false;" class="space-y-4">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Exam Description Name</label>
-                        <input type="text" required placeholder="Annual Term Examination" class="w-full px-3 py-2 border border-slate-300 rounded-md text-sm focus:outline-none focus:border-slate-500">
+            <div class="bg-white border rounded-xl p-6 shadow-sm max-w-2xl space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Exam Description Name</label>
+                    <input type="text" id="teacher-paper-name" value="Annual Examination" class="w-full px-3 py-2 border rounded-md text-sm">
+                </div>
+                
+                <div class="border-t pt-4 space-y-4">
+                    <h4 class="text-xs font-bold text-slate-700 uppercase">Configure Question #1</h4>
+                    <input type="text" id="t-q1" value="Which component serves as the processing brain of a computer?" class="w-full px-3 py-2 border rounded-md text-sm font-medium">
+                    <div class="grid grid-cols-3 gap-2">
+                        <input type="text" id="t-q1-a" value="RAM" class="border px-2 py-1 rounded text-xs">
+                        <input type="text" id="t-q1-b" value="CPU" class="border px-2 py-1 rounded text-xs bg-emerald-50 border-emerald-300">
+                        <input type="text" id="t-q1-c" value="SSD" class="border px-2 py-1 rounded text-xs">
                     </div>
-                    <button type="submit" class="bg-slate-900 text-white font-semibold text-xs uppercase tracking-wider px-4 py-2 rounded hover:bg-slate-800 transition">
-                        Save Paper Blueprint
-                    </button>
-                </form>
+                </div>
+
+                <div class="border-t pt-4 space-y-4">
+                    <h4 class="text-xs font-bold text-slate-700 uppercase">Configure Question #2</h4>
+                    <input type="text" id="t-q2" value="What framework language configures web structures?" class="w-full px-3 py-2 border rounded-md text-sm font-medium">
+                    <div class="grid grid-cols-3 gap-2">
+                        <input type="text" id="t-q2-a" value="HTML" class="border px-2 py-1 rounded text-xs bg-emerald-50 border-emerald-300">
+                        <input type="text" id="t-q2-b" value="Python" class="border px-2 py-1 rounded text-xs">
+                        <input type="text" id="t-q2-c" value="CSS" class="border px-2 py-1 rounded text-xs">
+                    </div>
+                </div>
+
+                <button onclick="publishToCloud()" class="w-full bg-slate-900 text-white font-semibold text-xs uppercase tracking-wider py-3 rounded hover:bg-slate-800">
+                    🚀 Save & Sync Globally To All Students
+                </button>
             </div>
         </section>
 
     </main>
 
-    <!-- System Footer -->
-    <footer class="bg-slate-100 border-t border-slate-200 py-3 text-center text-[11px] text-slate-500 mt-12">
-        &copy; United Simalubari Education Board Subsystem. All Rights Reserved.
-    </footer>
-
-    <!-- ================= JAVASCRIPT FOR ROUTING ================= -->
     <script>
+        // Connected directly to your official live database path
+        const databaseURL = "https://examprepsimalubari-default-rtdb.firebaseio.com/exam.json";
+        
+        // Your Admin Access Verification Pin
+        const SECRET_PIN = "1234"; 
+
+        let cloudData = null;
+        let examScore = 0;
+
         function switchView(viewId) {
-            // Find and hide all view panels
-            const panels = document.querySelectorAll('.view-panel');
-            panels.forEach(panel => {
-                panel.classList.add('hidden');
-            });
-            
-            // Build the target ID and reveal it
-            const targetPanel = document.getElementById('view-' + viewId);
-            if (targetPanel) {
-                targetPanel.classList.remove('hidden');
-                // Scroll back smoothly to top of the page when changing tabs
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+            document.querySelectorAll('.view-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById('view-' + viewId).classList.remove('hidden');
+        }
+
+        function verifyAdmin() {
+            if(document.getElementById('admin-pin').value === SECRET_PIN) {
+                switchView('teacher-dashboard');
             } else {
-                console.error("View panel not found: view-" + viewId);
+                alert("Incorrect Pin! Access Denied.");
             }
         }
+
+        // FETCH LIVE DATA FROM THE CLOUD
+        async function loadCloudExam() {
+            try {
+                const response = await fetch(databaseURL);
+                cloudData = await response.json();
+                if(cloudData) {
+                    document.getElementById('paper-title-display').innerText = cloudData.title;
+                    renderQuestions(cloudData);
+                } else {
+                    document.getElementById('paper-title-display').innerText = "No Exam Active. Waiting for teacher.";
+                }
+            } catch (err) {
+                console.error("Cloud connection failed: ", err);
+            }
+        }
+
+        function renderQuestions(data) {
+            const container = document.getElementById('live-questions-container');
+            container.innerHTML = `
+                <div class="p-4 border rounded-xl space-y-3 bg-slate-50/50">
+                    <p class="text-sm font-semibold">${data.q1.text}</p>
+                    <div class="grid gap-2 text-xs">
+                        <label class="flex items-center space-x-3 p-2 bg-white border rounded-lg cursor-pointer"><input type="radio" name="q1" value="${data.q1.a}"> <span>A) ${data.q1.a}</span></label>
+                        <label class="flex items-center space-x-3 p-2 bg-white border rounded-lg cursor-pointer"><input type="radio" name="q1" value="${data.q1.b}"> <span>B) ${data.q1.b}</span></label>
+                        <label class="flex items-center space-x-3 p-2 bg-white border rounded-lg cursor-pointer"><input type="radio" name="q1" value="${data.q1.c}"> <span>C) ${data.q1.c}</span></label>
+                    </div>
+                </div>
+                <div class="p-4 border rounded-xl space-y-3 bg-slate-50/50">
+                    <p class="text-sm font-semibold">${data.q2.text}</p>
+                    <div class="grid gap-2 text-xs">
+                        <label class="flex items-center space-x-3 p-2 bg-white border rounded-lg cursor-pointer"><input type="radio" name="q2" value="${data.q2.a}"> <span>A) ${data.q2.a}</span></label>
+                        <label class="flex items-center space-x-3 p-2 bg-white border rounded-lg cursor-pointer"><input type="radio" name="q2" value="${data.q2.b}"> <span>B) ${data.q2.b}</span></label>
+                        <label class="flex items-center space-x-3 p-2 bg-white border rounded-lg cursor-pointer"><input type="radio" name="q2" value="${data.q2.c}"> <span>C) ${data.q2.c}</span></label>
+                    </div>
+                </div>`;
+        }
+
+        // PUSH DYNAMIC INPUTS TO THE FIREBASE DATABASE
+        async function publishToCloud() {
+            const payload = {
+                title: document.getElementById('teacher-paper-name').value,
+                q1: { text: document.getElementById('t-q1').value, a: document.getElementById('t-q1-a').value, b: document.getElementById('t-q1-b').value, c: document.getElementById('t-q1-c').value, correct: document.getElementById('t-q1-b').value },
+                q2: { text: document.getElementById('t-q2').value, a: document.getElementById('t-q2-a').value, b: document.getElementById('t-q2-b').value, c: document.getElementById('t-q2-c').value, correct: document.getElementById('t-q2-a').value }
+            };
+
+            try {
+                await fetch(databaseURL, {
+                    method: "PUT",
+                    body: JSON.stringify(payload)
+                });
+                alert("Synced successfully! All student devices updated dynamically.");
+                switchView('gateway');
+                loadCloudExam();
+            } catch(e) {
+                alert("Sync failed. Check connection.");
+            }
+        }
+
+        function startExam() {
+            const name = document.getElementById('student-name').value;
+            const roll = document.getElementById('student-roll').value;
+            if(!name || !roll) return alert("Please fill details.");
+            document.getElementById('display-name').innerText = name;
+            document.getElementById('display-roll').innerText = roll;
+            document.getElementById('student-login-box').classList.add('hidden');
+            document.getElementById('mcq-paper-box').classList.remove('hidden');
+        }
+
+        function submitExamScore() {
+            if(!cloudData) return;
+            let marks = 0;
+            const ans1 = document.querySelector('input[name="q1"]:checked');
+            const ans2 = document.querySelector('input[name="q2"]:checked');
+            if(ans1 && ans1.value === cloudData.q1.correct) marks += 50;
+            if(ans2 && ans2.value === cloudData.q2.correct) marks += 50;
+
+            examScore = marks;
+            document.getElementById('score-banner').innerText = "Score: " + examScore + "/100 Points.";
+            document.getElementById('score-banner').classList.remove('hidden');
+            document.getElementById('whatsapp-btn').classList.remove('hidden');
+        }
+
+        function shareToWhatsApp() {
+            const name = document.getElementById('display-name').innerText;
+            const roll = document.getElementById('display-roll').innerText;
+            const title = cloudData ? cloudData.title : "Examination";
+            const txt = `📝 *EXAM SUBMISSION REPORT*\n🏛️ Board: Simalubari Board\n📘 Paper: ${title}\n👤 Student: ${name}\n🆔 Roll: ${roll}\n📊 Score: ${examScore}/100`;
+            window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(txt)}`, '_blank');
+        }
+
+        // INITIAL LOADING CALL
+        loadCloudExam();
     </script>
 </body>
 </html>
